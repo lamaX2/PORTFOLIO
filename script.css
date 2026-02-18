@@ -1,0 +1,71 @@
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // --- 1. القائمة العلوية (Mobile Menu) ---
+    const menuToggle = document.getElementById('mobile-menu');
+    const navList = document.getElementById('nav-list');
+
+    if (menuToggle && navList) {
+        menuToggle.addEventListener('click', () => {
+            // تبديل الفئة "active" لإظهار أو إخفاء القائمة
+            navList.classList.toggle('active');
+            
+            // تغيير شكل الأيقونة من (☰) إلى (✕)
+            if (navList.classList.contains('active')) {
+                menuToggle.textContent = '✕';
+            } else {
+                menuToggle.textContent = '☰';
+            }
+        });
+    }
+
+    // --- 2. التمرير السلس (Smooth Scrolling) ---
+    // هذا الكود يجعل التنقل بين الأقسام ناعماً وليس قفزاً مفاجئاً
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href');
+            
+            // التأكد من أن الرابط ليس فارغاً ويشير إلى معرف موجود
+            if (targetId !== '#' && targetId.startsWith('#')) {
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // التمرير إلى العنصر المطلوب
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                    // إغلاق قائمة الجوال تلقائياً بعد اختيار قسم
+                    if (navList.classList.contains('active')) {
+                        navList.classList.remove('active');
+                        menuToggle.textContent = '☰';
+                    }
+                }
+            }
+        });
+    });
+
+    // --- 3. تحسينات تفاعلية إضافية ---
+    // إضافة تأثير بسيط عند تقديم النموذج (Form)
+    const contactForm = document.querySelector('form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', () => {
+            // ملاحظة: الإرسال الفعلي يتم عبر Formspree
+            console.log('تم الضغط على زر الإرسال، جاري المعالجة...');
+        });
+    }
+
+    // --- 4. تأثير شفافية القائمة عند التمرير ---
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            nav.style.background = 'rgba(2, 5, 10, 0.95)';
+            nav.style.boxShadow = '0 5px 20px rgba(0, 243, 255, 0.1)';
+        } else {
+            nav.style.background = 'rgba(2, 5, 10, 0.9)';
+            nav.style.boxShadow = 'none';
+        }
+    });
+
+});

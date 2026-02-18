@@ -1,0 +1,433 @@
+/* CSS SECTION - التنسيقات */
+:root {
+    --bg-dark: #02050a;
+    --bg-card: #0a0f1d;
+    --neon-green: #00ff41;
+    --neon-cyan: #00f3ff;
+    --neon-purple: #bc13fe;
+    --text-gray: #a0a0a0;
+    --text-white: #e0e0e0;
+    --grid-color: rgba(0, 243, 255, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* تأثير الشبكة الرقمية في الخلفية */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+}
+
+/* القائمة العلوية */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(2, 5, 10, 0.9);
+    border-bottom: 1px solid var(--neon-cyan);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--neon-green);
+    text-shadow: 0 0 8px var(--neon-green);
+}
+
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+    color: var(--neon-cyan);
+    font-size: 1.5rem;
+}
+
+/* القسم الرئيسي */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 10%;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    margin-bottom: 1rem;
+    color: var(--text-white);
+    letter-spacing: 5px;
+}
+
+.glitch-text {
+    color: var(--neon-cyan);
+    text-shadow: 2px 2px var(--neon-green);
+    animation: pulse 2s infinite;
+}
+
+/* الأزرار */
+.cyber-btn {
+    margin: 10px;
+    padding: 12px 30px;
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: 0.3s;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+}
+
+.cyber-btn:hover {
+    background: var(--neon-cyan);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px var(--neon-cyan);
+}
+
+.btn-green {
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+}
+
+.btn-green:hover {
+    background: var(--neon-green);
+    box-shadow: 0 0 20px var(--neon-green);
+}
+
+.btn-small {
+    font-size: 0.75rem;
+    padding: 8px 15px;
+    margin: 0;
+}
+
+.btn-full {
+    width: 100%;
+    border: none;
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid var(--neon-cyan);
+}
+
+/* تنسيقات الأقسام */
+section {
+    padding: 80px 10%;
+}
+
+.section-title {
+
+
+    font-size: 1.8rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--neon-green);
+}
+
+.section-title::after {
+    content: "";
+    height: 1px;
+    flex-grow: 1;
+    background: linear-gradient(to left, var(--neon-green), transparent);
+}
+
+/* نبذة عني */
+.about-content {
+    background: var(--bg-card);
+    padding: 30px;
+    border-right: 4px solid var(--neon-green);
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 95% 100%, 0 100%);
+    box-shadow: 10px 10px 0px rgba(0, 255, 65, 0.05);
+}
+
+/* المهارات */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.skill-item {
+    background: var(--bg-card);
+    border: 1px solid rgba(0, 243, 255, 0.1);
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    transition: 0.4s;
+    clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+}
+
+.skill-item:hover {
+    border-color: var(--neon-cyan);
+    transform: scale(1.05);
+}
+
+.skill-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.skill-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: #050a15;
+    margin-top: 15px;
+    border-radius: 3px;
+}
+
+.skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* الشبكة العامة للمشاريع والشهادات */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.cyber-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(0, 243, 255, 0.15);
+    transition: 0.3s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cyber-card:hover {
+    border-color: var(--neon-cyan);
+    transform: translateY(-5px);
+}
+
+.card-img {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #111a2e;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+    transition: 0.5s;
+}
+
+.cyber-card:hover .card-img img {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.card-info {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.card-info h3 {
+    margin-bottom: 10px;
+    color: var(--text-white);
+}
+
+.card-info p {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    margin-bottom: 15px;
+}
+
+.cert-card {
+    border-color: rgba(0, 255, 65, 0.15);
+}
+
+.cert-card:hover {
+    border-color: var(--neon-green);
+}
+
+.img-thin {
+    height: 160px;
+}
+
+.date-label {
+    font-size: 0.75rem;
+    color: var(--neon-green);
+    display: block;
+    margin: 10px 0;
+}
+
+/* لينكد إن المستطيل */
+.social-mini-grid {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding-top: 20px;
+}
+
+.skill-card-rect {
+    background: var(--bg-card);
+    border: 1px solid var(--neon-cyan);
+    padding: 20px 40px;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+}
+
+.skill-card-rect::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: var(--neon-cyan);
+}
+
+.icon-in {
+    font-size: 2.5rem;
+    color: var(--neon-cyan);
+    font-weight: bold;
+}
+
+.rect-content {
+    text-align: right;
+}
+
+.cyber-link {
+    color: var(--neon-green);
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 1px dashed var(--neon-green);
+}
+
+/* تواصل */
+.co ntact-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    color: white;
+    outline: none;
+    border-radius: 4px;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+footer {
+    padding: 40px;
+    border-top: 1px solid #1e293b;
+    text-align: center;
+    color: var(--text-gray);
+    font-size: 0.8rem;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-dark);
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .skill-card-rect {
+        flex-direction: column;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .rect-content {
+        text-align: center;
+    }
+}
